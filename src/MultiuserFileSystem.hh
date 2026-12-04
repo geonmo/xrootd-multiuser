@@ -63,6 +63,9 @@ public:
     int       Lfn2Pfn(const char *Path, char *buff, int blen);
     const char       *Lfn2Pfn(const char *Path, char *buff, int blen, int &rc);
 
+    // Checksums enabled by the configuration (ChecksumManager digest bits).
+    unsigned  EnabledDigests() const {return m_digests;}
+
 private:
     mode_t m_umask_mode;
     XrdOss *m_oss;  // NOTE: we DO NOT own this pointer; given by the caller.  Do not make std::unique_ptr!

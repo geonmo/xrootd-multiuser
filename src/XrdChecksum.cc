@@ -65,7 +65,8 @@ int        ChecksumManager::Calc( const char *lfn, XrdCksData &Cks, int doSet)
     {
         // doSet indicates that the new checksum value must replace any existing xattrs.
         // Calculate the enabled checksums (not necessarily all known to the plugin).
-        digests = g_multisuer_oss.m_digests;
+        // Fall back to all known checksums if the OSS plugin was not loaded.
+        digests = g_multisuer_oss ? g_multisuer_oss->EnabledDigests() : ChecksumManager::ALL;
     }
     if (!strncasecmp(Cks.Name, "md5", Cks.NameSize))
     {
