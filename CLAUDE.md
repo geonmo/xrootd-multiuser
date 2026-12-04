@@ -12,13 +12,16 @@
   `ofs.osslib ++ libXrdMultiuser.so`). Changes to `Close()`, `Create()` or the
   open env handling here must stay compatible with it.
 
-## Branch policy
+## Fork policy (independent of upstream)
 
-- **Every bug fix must be applied to the default branch (`master`) of this
-  fork.** Site builds are made from `master`.
-- When a fix is separable and addresses an upstream issue, also put it on its
-  own branch based on `upstream/master` (one issue per branch, e.g.
-  `fix/71-connect-disc-sentry`) and open a PR against
-  `opensciencegrid/xrootd-multiuser` with `Fixes #<issue>` in the body.
-- Issues the repository owner filed upstream do not need an extra comment with
-  the PR number; `Fixes #<issue>` links them.
+- This fork is maintained independently of `opensciencegrid/xrootd-multiuser`.
+  Do not wait for upstream: **every bug fix goes to the default branch
+  (`master`)**. Site builds are made from `master`.
+- Opening PRs upstream is optional and not part of the workflow.
+- Upstream issues and PRs are still followed. `UPSTREAM.md` records each one
+  with its fork status. Run `tools/upstream-sync.py` to find upstream items
+  that are new or changed, and upstream commits not yet merged, then bring in
+  what applies and update `UPSTREAM.md` in the same change.
+- When a fix here addresses an upstream issue, name it in the commit message
+  (e.g. "Fixes opensciencegrid/xrootd-multiuser#71") and record the commit in
+  `UPSTREAM.md`.
