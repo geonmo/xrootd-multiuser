@@ -253,11 +253,13 @@ int MultiuserFileSystem::Chmod(const char * path, mode_t mode, XrdOucEnv *env)
     return m_oss->Chmod(path, mode, env);
 }
 
+// Connect() and Disc() are login/logout notifications, not file system
+// operations, so they are passed through without switching FS IDs.  A
+// UserSentry here only cost an account lookup per connection and logged
+// misleading lines ("Anonymous client", "Multiuser denying access") when
+// the entity was not, or no longer, mapped (see upstream issue #71).
 void      MultiuserFileSystem::Connect(XrdOucEnv &env)
 {
-    auto client = env.secEnv();
-    UserSentry sentry(client, m_log);
-    if (!sentry.IsValid()) return;
     m_oss->Connect(env);
 }
 
@@ -270,11 +272,9 @@ int       MultiuserFileSystem::Create(const char *tid, const char *path, mode_t 
     return m_oss->Create(tid, path, mode, env, opts);
 }
 
+// See Connect().
 void      MultiuserFileSystem::Disc(XrdOucEnv &env)
 {
-    auto client = env.secEnv();
-    UserSentry sentry(client, m_log);
-    if (!sentry.IsValid()) return;
     m_oss->Disc(env);
 }
 
