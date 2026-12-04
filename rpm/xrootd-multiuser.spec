@@ -1,6 +1,6 @@
 Name: xrootd-multiuser
 Version: 2.2.1
-Release: 1.1.7%{?dist}
+Release: 1.1.8%{?dist}
 Summary: Multiuser filesystem writing plugin for xrootd
 
 Group: System Environment/Daemons
@@ -79,6 +79,9 @@ make install DESTDIR=$RPM_BUILD_ROOT
 %attr(0750,root,xrootd) %caps(cap_setuid,cap_setgid,cap_dac_override=ep) %{_libexecdir}/xrootd-multiuser/xrdcp-multiuser
 
 %changelog
+* Fri Dec 04 2026 Geonmo Ryu <geonmo@kisti.re.kr> - 2.2.1-1.1.8
+- Rebuild against xrootd 6.2.2-1.1.osg25up
+
 * Sun Nov 08 2026 Geonmo Ryu <geonmo@kisti.re.kr> - 2.2.1-1.1.7
 - Add xrdcp-multiuser, an "ofs.tpc pgm" wrapper that runs root:// TPC copies
   as the owner of the destination file (upstream issue #70)
